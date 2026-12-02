@@ -2,62 +2,64 @@
 
 **Linux Authentication Log Analyzer and Security Monitoring System**
 
-SecureWatch is a menu-driven command-line application written in Bash. It reads Linux authentication logs, finds suspicious login activity, prints colored alerts and saves plain-text security reports.
+SecureWatch is a menu-based command-line application developed using Bash. It reads Linux authentication logs, finds suspicious login activities, shows colored alerts, and saves security reports as text files.
 
-This project is developed for **CSE 210: Operating Systems Lab**.
+This project was developed for **CSE 210: Operating Systems Lab**.
 
 ---
 
 ## Problem Statement
 
-Servers that accept remote logins receive a constant stream of password-guessing attempts. Every attempt is recorded in the authentication log, but the log is long and difficult to read by hand. An administrator needs a quick way to answer questions such as:
+Servers that allow remote logins often receive many password-guessing attempts. Each attempt is saved in the authentication log, but these logs are usually long and difficult to read manually.
+
+An administrator needs a simple way to answer questions like:
 
 - Which IP addresses are trying to guess passwords?
-- Did any of those attempts succeed?
+- Did any of these attempts succeed?
 - Who logged in as root, or at unusual hours?
-- Who used `sudo`, and did anyone fail to use it?
+- Who used `sudo`, and were there any failed attempts?
 
 ## Objectives
 
-1. Analyze authentication logs automatically and summarize login activity.
-2. Detect suspicious behavior: brute-force attacks, invalid usernames, logins after repeated failures, root logins and odd-hour logins.
-3. Monitor a log file in real time and raise alerts as events happen.
-4. Produce clear security reports and safe firewall suggestions.
-5. Provide a simple, consistent terminal interface that works on common Linux distributions.
+1. Automatically analyze authentication logs and show a summary of login activities.
+2. Find suspicious activities such as brute-force attacks, invalid usernames, successful logins after repeated failures, root logins, and logins at unusual hours.
+3. Monitor log files in real time and show alerts when new events happen.
+4. Create clear security reports and suggest firewall commands for suspicious IP addresses.
+5. Provide a simple and consistent terminal interface that works on common Linux distributions.
 
 ## Features
 
 | # | Feature | Description |
 |---|---|---|
-| 1 | Log validation and information | Checks that the log exists, is readable and is not empty, then shows file details, record counts and the date range |
-| 2 | Failed login analysis | Counts failed attempts, ranks source IP addresses and targeted usernames |
-| 3 | Invalid user detection | Lists attempts that used usernames that do not exist on the server |
-| 4 | Brute-force detection | Flags any IP whose failed attempts reach the configured threshold |
-| 5 | Login after repeated failures | Processes events in time order and raises a critical alert when an IP logs in after reaching the threshold |
-| 6 | Root login monitoring | Lists successful root logins; failed root attempts are reported separately |
-| 7 | Odd-hour login detection | Lists successful logins inside a configurable time window (default 00:00 - 05:00) |
-| 8 | Sudo activity monitoring | Lists commands run with sudo and failed sudo attempts |
-| 9 | Security report | Saves a complete timestamped report in `reports/` |
-| 10 | Real-time monitoring | Follows a log file with `tail -F` and prints alerts for new events |
-| 11 | Firewall block suggestions | Shows ufw, firewalld or iptables commands for attacking IPs. **Commands are never executed.** |
-| 12 | Menu and command-line options | Interactive menu plus `-f`, `-t`, `-r`, `-m`, `-n` and `-h` options |
+| 1 | Log validation and information | Checks whether the log file exists, can be read, and is not empty. It also shows file details, record counts, and the date range. |
+| 2 | Failed login analysis | Counts failed login attempts and shows the most active source IP addresses and targeted usernames. |
+| 3 | Invalid user detection | Shows login attempts made with usernames that do not exist on the server. |
+| 4 | Brute-force detection | Finds IP addresses that have reached the configured number of failed login attempts. |
+| 5 | Login after repeated failures | Checks events in time order and shows a critical alert if an IP address logs in after reaching the failure limit. |
+| 6 | Root login monitoring | Shows successful root logins. Failed root login attempts are shown separately. |
+| 7 | Odd-hour login detection | Shows successful logins within a selected time period. The default period is 00:00 - 05:00. |
+| 8 | Sudo activity monitoring | Shows commands run with sudo and failed sudo attempts. |
+| 9 | Security report | Creates a complete security report with a timestamp and saves it in the `reports/` folder. |
+| 10 | Real-time monitoring | Uses `tail -F` to watch a log file and shows alerts when new events appear. Press Ctrl+C to stop. |
+| 11 | Firewall block suggestions | Shows ufw, firewalld, or iptables commands for suspicious IP addresses. These commands are never executed automatically. |
+| 12 | Menu and command-line options | Provides an interactive menu and supports the `-f`, `-t`, `-r`, `-m`, `-n`, and `-h` options. |
 
 ## Technologies Used
 
 - Bash 4.0 or newer
 - Standard Linux tools: `grep`, `awk`, `sed`, `sort`, `uniq`, `cut`, `tail`, `head`, `wc`, `date`, `mktemp`, `find`
-- ShellCheck for static analysis
-- Git and GitHub for version control
+- ShellCheck for checking the code
+- GitHub for storing and sharing the project
 
 ## Requirements
 
-- A Linux system such as Ubuntu, Debian, Linux Mint or Fedora
+- A Linux system such as Ubuntu, Debian, Linux Mint, or Fedora
 - Bash 4.0 or newer (`bash --version`)
-- The tools listed above, which are installed by default on almost every distribution
+- The tools listed above, which are already available on almost all Linux distributions
 
 ## Installation
 
-With Git:
+**Using Git:**
 
 ```bash
 git clone https://github.com/farihalubaba13/securewatch.git
@@ -65,7 +67,9 @@ cd securewatch
 chmod +x securewatch.sh tests/run_tests.sh
 ```
 
-Without Git: open the repository page, click **Code > Download ZIP**, then:
+**Without Git:**
+
+Open the repository page, click **Code > Download ZIP**, and then run these commands in the folder where the ZIP file was saved:
 
 ```bash
 unzip securewatch-main.zip
@@ -97,12 +101,12 @@ securewatch/
 └── .gitignore
 ```
 
-### How the modules work together
+### How the Modules Work Together
 
-1. `securewatch.sh` finds the project folder, loads the modules and reads `config/securewatch.conf`.
-2. `parser.sh` reads the log once and writes every login-related line as a tab-separated event record into a temporary file.
-3. `analyzer.sh`, `detector.sh` and `report.sh` read only these event records, so every feature interprets a log line the same way.
-4. `monitor.sh` uses the same parser on new lines as they arrive.
+1. `securewatch.sh` finds the project folder, loads the modules, and reads the settings from `config/securewatch.conf`.
+2. `parser.sh` reads the log file once and saves every login-related line as a tab-separated event record in a temporary file.
+3. `analyzer.sh`, `detector.sh`, and `report.sh` read these event records. Because of this, every feature understands the log data in the same way.
+4. `monitor.sh` uses the same parser to process new log lines as they appear.
 
 ## How to Run
 
@@ -110,13 +114,13 @@ securewatch/
 ./securewatch.sh
 ```
 
-or, without execute permission:
+Or, if the file does not have execute permission:
 
 ```bash
 bash securewatch.sh
 ```
 
-SecureWatch can be started from any folder; it finds its own files automatically.
+SecureWatch can be started from any folder because it automatically finds its own project files.
 
 ## Menu Usage
 
@@ -147,20 +151,22 @@ SecureWatch can be started from any folder; it finds its own files automatically
   Enter your choice [1-12]:
 ```
 
-Type a number and press Enter. After each screen, press Enter to return to the menu. Option 1 also lets you load a different log file.
+Enter a number and press Enter to select an option. After viewing each screen, press Enter to return to the main menu.
+
+Option 1 also allows users to load a different log file.
 
 ## Command-Line Options
 
 | Option | Meaning |
 |---|---|
-| `-f FILE` | Analyze `FILE` instead of the log set in the configuration file |
-| `-t NUMBER` | Failed attempts from one IP that count as brute force (1 - 999999) |
-| `-r` | Generate a security report and exit |
-| `-m` | Start real-time monitoring |
-| `-n` | Turn off colored output |
-| `-h` | Show help and exit |
+| `-f FILE` | Uses `FILE` for analysis instead of the log file set in the configuration. |
+| `-t NUMBER` | Sets the number of failed attempts from one IP address that counts as a brute-force attack (1 - 999999). |
+| `-r` | Creates a security report and then exits. |
+| `-m` | Starts real-time monitoring. |
+| `-n` | Turns off colored output. |
+| `-h` | Shows help information and exits. |
 
-Examples:
+**Examples:**
 
 ```bash
 ./securewatch.sh -h
@@ -176,15 +182,15 @@ Examples:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `LOG_FILE` | `sample_logs/auth_sample.log` | Log analyzed when `-f` is not used |
-| `FAIL_THRESHOLD` | `5` | Failed attempts from one IP that trigger a brute-force alert |
-| `ODD_HOUR_START` | `0` | Start of the odd-hour window (hour, 0-23) |
-| `ODD_HOUR_END` | `5` | End of the odd-hour window (not included) |
-| `REPORT_DIR` | `reports` | Folder for saved reports |
-| `TOP_LIMIT` | `5` | Rows shown in ranked tables |
-| `USE_COLOR` | `auto` | `auto`, `yes` or `no` |
+| `LOG_FILE` | `sample_logs/auth_sample.log` | The log file used for analysis when `-f` is not given. |
+| `FAIL_THRESHOLD` | `5` | The number of failed attempts from one IP address needed to show a brute-force alert. |
+| `ODD_HOUR_START` | `0` | The starting hour of the odd-hour time period (0-23). |
+| `ODD_HOUR_END` | `5` | The ending hour of the odd-hour time period. This hour is not included. |
+| `REPORT_DIR` | `reports` | The folder where security reports are saved. |
+| `TOP_LIMIT` | `5` | The number of rows shown in ranked tables. |
+| `USE_COLOR` | `auto` | Controls colored output using `auto`, `yes`, or `no`. |
 
-Invalid values are replaced with the defaults and a warning is shown.
+If any setting has an invalid value, the program uses the default value and shows a warning.
 
 ## Using a Real Authentication Log
 
@@ -193,7 +199,7 @@ Invalid values are replaced with the defaults and a warning is shown.
 | Ubuntu, Debian, Linux Mint | `/var/log/auth.log` |
 | Fedora, RHEL, CentOS | `/var/log/secure` |
 
-These files are readable only by administrators. Do not run SecureWatch as root; analyze a copy instead:
+These files can only be read by administrators. Do not run SecureWatch as root. Instead, make a copy of the log file and analyze that copy:
 
 ```bash
 sudo cp /var/log/auth.log ~/Documents/F/auth_copy.log
@@ -201,14 +207,14 @@ sudo chown "$USER": ~/Documents/F/auth_copy.log
 ./securewatch.sh -f ~/Documents/F/auth_copy.log
 ```
 
-Some systems keep login records only in the systemd journal. Export them into a text file first:
+Some Linux systems save login records only in the systemd journal. In that case, first export the records into a text file:
 
 ```bash
 sudo journalctl -t sshd -t sshd-session -t sudo -o short --no-pager > ~/Documents/F/journal_auth.log
 ./securewatch.sh -f ~/Documents/F/journal_auth.log
 ```
 
-A desktop computer without an SSH server will contain few or no SSH login records. The sample log is provided so that every feature can be demonstrated on any computer.
+A desktop computer without an SSH server may have very few or no SSH login records. The sample log is included so that all features can be demonstrated on any computer.
 
 ## Sample Output
 
@@ -229,15 +235,41 @@ A desktop computer without an SSH server will contain few or no SSH login record
              Login time: Nov 20 22:16:45
 ```
 
+## Screenshots
+
+**Main menu**
+
+![Main menu](screenshots/02_menu.png)
+
+**Brute-force attack detection**
+
+![Brute-force detection](screenshots/06_bruteforce.png)
+
+**Successful login after repeated failures**
+
+![Login after failures](screenshots/07_login_after_failures.png)
+
+**Real-time monitoring**
+
+![Real-time monitoring](screenshots/12_monitoring.png)
+
+**Automated tests**
+
+![Automated tests](screenshots/19_automated_tests.png)
+
+All other screenshots are available in the [`screenshots/`](screenshots/) folder.
+
 ## Testing
 
 ```bash
 bash tests/run_tests.sh
 ```
 
-The script runs 19 automated checks (missing files, empty files, invalid thresholds, menu input, detection results, report creation, help text and Ctrl+C handling) and removes the reports it creates.
+The test script runs 19 automated checks. These checks cover missing files, empty files, invalid thresholds, menu input, detection results, report creation, help text, and Ctrl+C handling.
 
-Static analysis:
+After testing, the script also removes the reports created during the tests.
+
+**Static analysis:**
 
 ```bash
 shellcheck -x securewatch.sh lib/*.sh tests/run_tests.sh
@@ -247,24 +279,24 @@ shellcheck -x securewatch.sh lib/*.sh tests/run_tests.sh
 
 | Member | Student ID | Role | Responsibilities |
 |---|---|---|---|
-| Fariha Lubaba | 20255103240 | Team Leader and Lead Developer | Selected the topic and planned the project; developed the configuration, sample log and core modules (`utils.sh`, `parser.sh`, `analyzer.sh`, `detector.sh`, `monitor.sh`); wrote the test script and README; captured the project screenshots; managed the GitHub repository; supervised the team |
-| Nawsheen Tabassum | 20255103206 | Developer | Developed the main program (`securewatch.sh`: menu, configuration loading, command-line options) and the report module (`report.sh`: security reports, firewall suggestions); tested all 12 features |
-| Amena Begum Akhi | 20244103074 | Documentation and Testing | Wrote the project proposal; performed manual testing (T1–T12); wrote report sections 1–5 (title page to screenshots) |
-| Samiha Hafsa Sneha | 20261103237 | Documentation and Testing | Performed manual testing (T1–T12); wrote report sections 6–10 (testing to conclusion) and prepared the final PDF report |
+| Fariha Lubaba | 20255103240 | Team Leader and Lead Developer | Selected the topic and planned the project; developed the configuration, sample log, and main modules (`utils.sh`, `parser.sh`, `analyzer.sh`, `detector.sh`, `monitor.sh`); wrote the test script and README; captured project screenshots; managed the GitHub repository; guided the team. |
+| Nawsheen Tabassum | 20255103206 | Developer | Developed the main program (`securewatch.sh`: menu, configuration loading, command-line options) and the report module (`report.sh`: security reports, firewall suggestions); tested all 12 features. |
+| Amena Begum Akhi | 20244103074 | Documentation and Testing | Wrote the project proposal; performed manual testing (T1–T12); wrote report sections 1–5 (title page to screenshots). |
+| Samiha Hafsa Sneha | 20261103237 | Documentation and Testing | Performed manual testing (T1–T12); wrote report sections 6–10 (testing to conclusion) and prepared the final PDF report. |
 
 ## Limitations
 
-- Classic syslog timestamps do not include a year, so records are compared by their position in the file, not by full date.
-- Only IPv4 addresses are extracted. Lines with IPv6 addresses are still counted, with the IP shown as `-`.
+- Classic syslog timestamps do not include a year. So, the program compares records based on their position in the log file instead of using the full date.
+- Only IPv4 addresses are extracted. Lines containing IPv6 addresses are still counted, but the IP address is shown as `-`.
 - Only password-based SSH failures (`Failed password`) are counted as failed logins.
-- On real systems one failed sudo attempt can produce two log lines (a PAM line and a sudo summary line), so the failed sudo count can be higher than the number of attempts.
-- Odd-hour detection uses a fixed daily window and does not consider time zones or user schedules.
-- Real-time monitoring counts failures only from the moment monitoring starts.
+- On real systems, one failed sudo attempt may create two log lines (a PAM line and a sudo summary line). Because of this, the failed sudo count may be higher than the actual number of attempts.
+- Odd-hour detection uses a fixed daily time period and does not consider time zones or individual user schedules.
+- Real-time monitoring counts failed attempts only from the time monitoring starts.
 
 ## Future Improvements
 
-- IPv6 address support
-- CSV export of the event table
-- Per-user login time profiles instead of one fixed odd-hour window
-- Optional e-mail notification for critical alerts
-- Reading the systemd journal directly
+- Add IPv6 address support.
+- Add CSV export for the event table.
+- Add login time profiles for each user instead of using one fixed odd-hour time period.
+- Add optional e-mail notifications for critical alerts.
+- Add direct support for reading the systemd journal.
