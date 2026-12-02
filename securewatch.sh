@@ -2,10 +2,10 @@
 
 # SecureWatch - Linux Authentication Log Analyzer and Security Monitor
 # CSE 210: Operating Systems Lab - Bash Project
-#
+
 # Main script: Loads the configuration and modules from lib/.
 # Handles command-line options and starts the interactive menu.
-#
+
 # Usage: ./securewatch.sh [-f log_file] [-t threshold] [-r | -m] [-n] [-h]
 
 # Stops the script with a clear message if it is run with sh instead of bash.
