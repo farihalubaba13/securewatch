@@ -247,7 +247,7 @@ shellcheck -x securewatch.sh lib/*.sh tests/run_tests.sh
 
 | Member | Student ID | Role | Responsibilities |
 |---|---|---|---|
-| Fariha Lubaba | 20255103240 | Team Leader and Lead Developer | Selected the topic and planned the project; developed the configuration, sample log and core modules (`utils.sh`, `parser.sh`, `analyzer.sh`, `detector.sh`, `monitor.sh`); wrote the test script and README; managed the GitHub repository; supervised the team |
+| Fariha Lubaba | 20255103240 | Team Leader and Lead Developer | Selected the topic and planned the project; developed the configuration, sample log and core modules (`utils.sh`, `parser.sh`, `analyzer.sh`, `detector.sh`, `monitor.sh`); wrote the test script and README; captured the project screenshots; managed the GitHub repository; supervised the team |
 | Nawsheen Tabassum | 20255103206 | Developer | Developed the main program (`securewatch.sh`: menu, configuration loading, command-line options) and the report module (`report.sh`: security reports, firewall suggestions); tested all 12 features |
 | Amena Begum Akhi | 20244103074 | Documentation and Testing | Wrote the project proposal; performed manual testing (T1–T12); wrote report sections 1–5 (title page to screenshots) |
 | Samiha Hafsa Sneha | 20261103237 | Documentation and Testing | Performed manual testing (T1–T12); wrote report sections 6–10 (testing to conclusion) and prepared the final PDF report |
