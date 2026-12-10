@@ -103,8 +103,6 @@ securewatch/
 │   └── SecureWatch_Project_Report.pdf
 ├── README.md
 └── .gitignore
-├── README.md
-└── .gitignore
 ```
 
 ### How the Modules Work Together
