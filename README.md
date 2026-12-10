@@ -98,6 +98,11 @@ securewatch/
 │   ├── run_tests.sh        Automated tests
 │   └── manual_tests.md     Manual test cases and results (T1-T17)
 ├── screenshots/            Screenshots used in the project report
+├── docs/                   Project proposal and project report (PDF)
+│   ├── SecureWatch_Project_Proposal.pdf
+│   └── SecureWatch_Project_Report.pdf
+├── README.md
+└── .gitignore
 ├── README.md
 └── .gitignore
 ```
