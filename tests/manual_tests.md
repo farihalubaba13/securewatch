@@ -1,4 +1,4 @@
-# SecureWatch Manual Tests (T1-T12)
+# SecureWatch Manual Tests (T1-T17)
 
 Run all commands from the project folder. To see the exit code, run `echo $?` right after a command.
 
@@ -20,6 +20,11 @@ For menu tests, start the program with `bash securewatch.sh`, then type the opti
 | T10 | `bash securewatch.sh -r`, then `ls reports` | One new time-stamped report | Report count increased by one | Pass |
 | T11 | `bash securewatch.sh -h` | Help text; exit 0 | Usage text shown; exit 0 | Pass |
 | T12 | See below | Monitoring stops cleanly; exit 0 | Event shown, then "Monitoring stopped"; exit 0 | Pass |
+| T13 | Menu option 3 | 8 invalid-user attempts | 8 attempts reported | Pass |
+| T14 | Menu option 8 | 2 failed sudo attempts | 2 attempts reported | Pass |
+| T15 | Menu option 11 | Commands displayed, not run | Notice "never runs these commands" shown | Pass |
+| T16 | See below | 1 brute-force source | 1 source reported | Pass |
+| T17 | See below | 1 invalid-user attempt | 1 attempt reported | Pass |
 
 ## T12 steps
 
@@ -33,3 +38,13 @@ For menu tests, start the program with `bash securewatch.sh`, then type the opti
        echo "Nov 26 10:00:00 srv01 sshd[4242]: Failed password for root from 203.0.113.99 port 51000 ssh2" >> sample_logs/live_demo.log
 
 3. Check that terminal 1 shows the event, then press Ctrl+C there.
+
+## T16 steps
+
+    echo "Nov 20 10:00:00 srv01 sshd[1]: Failed password for root from 198.51.100.9 port 22 ssh2" > /tmp/one.log
+    bash securewatch.sh -r -t 1 -f /tmp/one.log
+
+## T17 steps
+
+    echo "2026-11-25T03:12:44.512094+06:00 laptop sshd-session[2201]: Failed password for invalid user admin from 198.51.100.23 port 51022 ssh2" > /tmp/iso.log
+    bash securewatch.sh -r -f /tmp/iso.log
