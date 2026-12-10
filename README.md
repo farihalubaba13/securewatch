@@ -95,7 +95,8 @@ securewatch/
 │   └── auth_sample.log     Sample log with planned attack scenarios
 ├── reports/                Generated reports
 ├── tests/
-│   └── run_tests.sh        Automated tests
+│   ├── run_tests.sh        Automated tests
+│   └── manual_tests.md     Manual test cases and results (T1-T17)
 ├── screenshots/            Screenshots used in the project report
 ├── README.md
 └── .gitignore
@@ -267,7 +268,7 @@ bash tests/run_tests.sh
 
 The test script runs 19 automated checks. These checks cover missing files, empty files, invalid thresholds, menu input, detection results, report creation, help text, and Ctrl+C handling.
 
-After testing, the script also removes the reports created during the tests.
+After testing, the script also removes the reports created during the tests. The manual test cases, with their steps, expected output and actual results, are listed in [`tests/manual_tests.md`](tests/manual_tests.md).
 
 **Static analysis:**
 
